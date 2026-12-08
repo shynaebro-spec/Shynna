@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Iloilo Clinic Appointment Website</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f5f5f5;
+}
+
+.header {
+    background: #0d6efd;
+    color: white;
+    padding: 16px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header p {
+    font-size: 13px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav button {
+    flex: 1;
+    min-width: 20%;
+    border-radius: 0;
+    padding: 13px 5px;
+    font-size: 11px;
+    background: white;
+    color: #333;
+}
+
+.nav button.active {
+    background: #0d6efd;
+    color: white;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.hero h2 {
+    font-size: 26px;
+}
+
+.card {
+    background: white;
+    margin: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.box {
+    background: #eef2f7;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.box p {
+    font-size: 12px;
+    color: #555;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #0d6efd;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-green {
+    background: #28a745;
+}
+
+.btn-red {
+    background: #dc3545;
+}
+
+.btn-gray {
+    background: #6c757d;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.item {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 5px solid #0d6efd;
+}
+
+.footer {
+    background: #0d6efd;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.Pending {
+    background: #fff3cd;
+}
+
+.Approved {
+    background: #d4edda;
+}
+
+.Rejected {
+    background: #f8d7da;
+}
+
+.Done {
+    background: #cce5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+    <h1>🏥 ILOILO CLINIC</h1>
+    <p>Online Appointment Website | Open Mon - Sat, 8AM - 5PM</p>
+</div>
+
+<!-- NAVIGATION -->
+
+<div class="nav">
+    <button id="bHome" class="active" onclick="show('home')">🏠 Home</button>
+    <button id="bDoctors" onclick="show('doctors')">👨‍⚕️ Doctors</button>
+    <button id="bBook" onclick="show('book')">📅 Book</button>
+    <button id="bMy" onclick="show('my')">📋 My Appointments</button>
+    <button id="bAdmin" onclick="show('adminLogin')">👨‍💼 Admin</button>
+</div>
+
+<!-- HOME -->
+
+<div id="home">
+
+    <div class="hero">
+        <h2>Your Health, Our Priority</h2>
+        <p>Book your appointment online. No more long lines!</p>
+
+        <button style="background:#28a745;width:auto"
+        onclick="show('book')">
+            👉 BOOK NOW
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Our Services</h2>
+
+        <div class="grid">
+            <div class="box">
+                <b>🩺 General Check-up</b>
+                <p>₱300 - Complete check-up</p>
+            </div>
+
+            <div class="box">
+                <b>🦷 Dental</b>
+                <p>₱500 - Cleaning & Check-up</p>
+            </div>
+
+            <div class="box">
+                <b>👁️ Eye Check</b>
+                <p>₱400 - Vision test</p>
+            </div>
+
+            <div class="box">
+                <b>💉 Vaccination</b>
+                <p>₱350 - Flu & Others</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📢 Announcements</h2>
+
+        <div class="item">
+            <b>Free Check-up Every Monday!</b>
+            <p>For students with valid ID. Bring your ID.</p>
+        </div>
+
+        <div class="item">
+            <b>Walk-in Patients:</b>
+            8AM - 12PM only.
+        </div>
+    </div>
+
+</div>
+
+<!-- DOCTORS -->
+
+<div id="doctors" class="hidden">
+
+    <div class="card">
+        <h2>👨‍⚕️ Our Doctors</h2>
+
+        <div class="item">
+            <b>Dr. Maria Santos</b>
+            <p>General Medicine | Mon - Wed - Fri</p>
+            ⭐ 4.9 - 10 years experience
+        </div>
+
+        <div class="item">
+            <b>Dr. Juan Reyes</b>
+            <p>Dental | Tue - Thu - Sat</p>
+            ⭐ 4.8 - 8 years experience
+        </div>
+
+        <div class="item">
+            <b>Dr. Ana Cruz</b>
+            <p>Pediatrics | Mon - Thu</p>
+            ⭐ 5.0 - 12 years experience
+        </div>
+    </div>
+
+</div>
+
+<!-- BOOK APPOINTMENT -->
+
+<div id="book" class="hidden">
+
+    <div class="card">
+        <h2>📝 Patient Register / Login</h2>
+
+        <input id="regName" placeholder="Full Name">
+
+        <input id="sid" placeholder="Phone / ID">
+
+        <input type="password" id="pass" placeholder="Password">
+
+        <button onclick="register()">📝 REGISTER</button>
+
+        <button class="btn-green" onclick="login()">🔓 LOGIN</button>
+
+        <p id="welcome">Please login to book.</p>
+
+        <button class="btn-gray" onclick="logout()">LOGOUT</button>
+    </div>
+
+    <div class="card">
+        <h2>📅 Book Appointment</h2>
+
+        <select id="doctor">
+            <option>Dr. Maria Santos - General Medicine</option>
+            <option>Dr. Juan Reyes - Dental</option>
+            <option>Dr. Ana Cruz - Pediatrics</option>
+        </select>
+
+        <select id="service">
+            <option>General Check-up - ₱300</option>
+            <option>Dental - ₱500</option>
+            <option>Eye Check - ₱400</option>
+            <option>Vaccination - ₱350</option>
+            <option>Consultation - ₱250</option>
+        </select>
+
+        <input type="date" id="date">
+
+        <select id="time">
+            <option>08:00 AM</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+        </select>
+
+        <textarea id="symptoms"
+        placeholder="Symptoms / Reason for appointment"></textarea>
+
+        <button class="btn-green" onclick="bookAppointment()">
+            SUBMIT APPOINTMENT
+        </button>
+    </div>
+
+</div>
+
+<!-- MY APPOINTMENTS -->
+
+<div id="my" class="hidden">
+
+    <div class="card">
+        <h2>📋 My Appointments</h2>
+
+        <div id="myList">
+            Please login to view appointments.
+        </div>
+    </div>
+
+</div>
+
+<!-- ADMIN LOGIN -->
+
+<div id="adminLogin" class="hidden">
+
+    <div class="card">
+        <h2>👨‍💼 Admin Login</h2>
+
+        <input id="adminUser" placeholder="Admin Username">
+
+        <input type="password" id="adminPass"
+        placeholder="Admin Password">
+
+        <button onclick="adminLogin()">LOGIN AS ADMIN</button>
+    </div>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="admin" class="hidden">
+
+    <div class="card">
+        <h2>👨‍💼 Admin Dashboard</h2>
+
+        <button class="btn-red" onclick="adminLogout()">LOGOUT ADMIN</button>
+
+        <div id="adminList"></div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+    © 2026 ILOILO CLINIC
+    <p>Online Appointment System</p>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// NAVIGATION
+
+function show(page) {
+
+    let pages = [
+        "home",
+        "doctors",
+        "book",
+        "my",
+        "adminLogin",
+        "admin"
+    ];
+
+    pages.forEach(function(id) {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    document.querySelectorAll(".nav button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    let buttons = {
+        home: "bHome",
+        doctors: "bDoctors",
+        book: "bBook",
+        my: "bMy",
+        adminLogin: "bAdmin"
+    };
+
+    if (buttons[page]) {
+        document.getElementById(buttons[page]).classList.add("active");
+    }
+
+    if (page === "my") {
+        displayAppointments();
+    }
+
+    if (page === "admin") {
+        displayAdminAppointments();
+    }
+}
+
+// GET DATA
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function getAppointments() {
+    return JSON.parse(localStorage.getItem("appointments")) || [];
+}
+
+function getCurrentUser() {
+    return JSON.parse(localStorage.getItem("currentUser"));
+}
+
+// REGISTER
+
+function register() {
+
+    let name = document.getElementById("regName").value.trim();
+    let id = document.getElementById("sid").value.trim();
+    let password = document.getElementById("pass").value;
+
+    if (!name || !id || !password) {
+        alert("Please complete all registration fields!");
+        return;
+    }
+
+    let users = getUsers();
+
+    if (users.some(user => user.id === id)) {
+        alert("Account already exists!");
+        return;
+    }
+
+    users.push({
+        name: name,
+        id: id,
+        password: password
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registration successful! Please login.");
+}
+
+// LOGIN
+
+function login() {
+
+    let id = document.getElementById("sid").value.trim();
+    let password = document.getElementById("pass").value;
+
+    let user = getUsers().find(function(u) {
+        return u.id === id && u.password === password;
+    });
+
+    if (!user) {
+        alert("Invalid ID or password!");
+        return;
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    document.getElementById("welcome").textContent =
+        "Welcome, " + user.name + "!";
+
+    alert("Login successful!");
+}
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("currentUser");
+
+    document.getElementById("welcome").textContent =
+        "Please login to book.";
+
+    alert("You have logged out.");
+}
+
+// BOOK APPOINTMENT
+
+function bookAppointment() {
+
+    let user = getCurrentUser();
+
+    if (!user) {
+        alert("Please login first!");
+        return;
+    }
+
+    let doctor = document.getElementById("doctor").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let symptoms = document.getElementById("symptoms").value.trim();
+
+    if (!date || !symptoms) {
+        alert("Please complete the appointment form!");
+        return;
+    }
+
+    let selectedDate = new Date(date + "T00:00:00");
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate < today) {
+        alert("Please select a future date.");
+        return;
+    }
+
+    let appointments = getAppointments();
+
+    appointments.push({
+        id: Date.now(),
+        patient: user.name,
+        patientId: user.id,
+        doctor: doctor,
+        service: service,
+        date: date,
+        time: time,
+        symptoms: symptoms,
+        status: "Pending"
+    });
+
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    alert("Appointment submitted successfully!");
+
+    document.getElementById("symptoms").value = "";
+
+}
+
+// DISPLAY PATIENT APPOINTMENTS
+
+function displayAppointments() {
+
+    let user = getCurrentUser();
+    let list = document.getElementById("myList");
+
+    if (!user) {
+        list.textContent = "Please login first.";
+        return;
+    }
+
+    let appointments = getAppointments().filter(function(a) {
+        return a.patientId === user.id;
+    });
+
+    if (appointments.length === 0) {
+        list.textContent = "No appointments found.";
+        return;
+    }
+
+    list.innerHTML = "";
+
+    appointments.forEach(function(a) {
+
+        let item = document.createElement("div");
+        item.className = "item";
+
+        let title = document.createElement("b");
+        title.textContent = a.service;
+
+        let details = document.createElement("p");
+        details.textContent =
+            "Doctor: " + a.doctor +
+            " | Date: " + a.date +
+            " | Time: " + a.time;
+
+        let status = document.createElement("span");
+        status.className = "badge " + a.status;
+        status.textContent = a.status;
+
+        item.append(title, details, status);
+        list.appendChild(item);
+    });
+}
+
+// ADMIN LOGIN
+
+function adminLogin() {
+
+    let username = document.getElementById("adminUser").value;
+    let password = document.getElementById("adminPass").value;
+
+    // DEMO CREDENTIALS ONLY
+
+    if (username === "admin" && password === "admin123") {
+
+        alert("Admin login successful!");
+
+        show("admin");
+
+    } else {
+
+        alert("Incorrect admin username or password!");
+
+    }
+}
+
+// ADMIN APPOINTMENTS
+
+function displayAdminAppointments() {
+
+    let list = document.getElementById("adminList");
+    let appointments = getAppointments();
+
+    list.innerHTML = "";
+
+    if (appointments.length === 0) {
+        list.textContent = "No appointments available.";
+        return;
+    }
+
+    appointments.forEach(function(a) {
+
+        let item = document.createElement("div");
+        item.className = "item";
+
+        let title = document.createElement("b");
+        title.textContent = a.patient + " - " + a.service;
+
+        let details = document.createElement("p");
+        details.textContent =
+            a.doctor + " | " + a.date + " | " + a.time;
+
+        let status = document.createElement("p");
+        status.textContent = "Status: " + a.status;
+
+        item.append(title, details, status);
+
+        ["Approved", "Rejected", "Done"].forEach(function(action) {
+
+            let btn = document.createElement("button");
+            btn.textContent = action;
+
+            if (action === "Rejected") {
+                btn.className = "btn-red";
+            } else if (action === "Done") {
+                btn.className = "btn-gray";
+            } else {
+                btn.className = "btn-green";
+            }
+
+            btn.onclick = function() {
+                updateStatus(a.id, action);
+            };
+
+            item.appendChild(btn);
+        });
+
+        list.appendChild(item);
+    });
+}
+
+// UPDATE APPOINTMENT STATUS
+
+function updateStatus(id, status) {
+
+    let appointments = getAppointments();
+
+    let appointment = appointments.find(function(a) {
+        return a.id === id;
+    });
+
+    if (appointment) {
+
+        appointment.status = status;
+
+        localStorage.setItem(
+            "appointments",
+            JSON.stringify(appointments)
+        );
+
+        alert("Appointment " + status + "!");
+
+        displayAdminAppointments();
+    }
+}
+
+// ADMIN LOGOUT
+
+function adminLogout() {
+
+    alert("Admin logged out!");
+
+    document.getElementById("adminUser").value = "";
+    document.getElementById("adminPass").value = "";
+
+    show("home");
+}
+
+// INITIALIZE
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let user = getCurrentUser();
+
+    if (user) {
+        document.getElementById("welcome").textContent =
+            "Welcome back, " + user.name + "!";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
